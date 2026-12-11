@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test: ¿en qué modo está tu sistema nervioso? · Yesica Montes</title>
+<meta name="description" content="Test gratuito de 2 minutos para saber si tu sistema nervioso está en alerta, agotamiento o regulación. Con una práctica para hoy. Método EJE Neuroregulación™.">
+<link rel="canonical" href="https://yesicamontes.com/test">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yesicamontes.com/test">
+<meta property="og:title" content="¿En qué modo está tu sistema nervioso? · Test de 2 minutos">
+<meta property="og:description" content="Alerta, agotamiento o regulación. Diez preguntas y una práctica para hoy. Por Yesica Montes, creadora del Método EJE Neuroregulación™.">
+<meta property="og:image" content="https://yesicamontes.com/retrato.jpg">
+<meta name="theme-color" content="#2a1219">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: íntima, cálida, serena — una conversación con alguien que entiende el cuerpo.
+   IDEA: un "eje" — una línea con tres zonas donde se ubica tu sistema nervioso.
+   PICTURE: el eje dibujado grande, con un punto que se mueve según tus respuestas.
+   COLOUR and TYPE: vino profundo de fondo, crema para el texto, terracota de acento; Lora para títulos, Poppins para el resto (marca de Yesica).
+   LAYOUT: una sola columna centrada, una pregunta por pantalla, resultado como una carta. */
+:root{color-scheme:dark;--bg:#2a1219;--bg2:#3a1a23;--ink:#f2ece4;--mut:#cbbdb3;--ter:#e8b08a;--line:rgba(242,236,228,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#4a1f2b 0%,var(--bg) 60%) fixed;color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,18px) 48px}
+button,a.btn{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<style>
+.by{color:var(--mut);font-size:14px;margin-bottom:22px}
+.by b{color:var(--ter);font-weight:500}
+.eje{position:relative;margin:30px 0 10px;height:120px}
+.eje svg{position:absolute;inset:0;width:100%;height:100%}
+.zl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.zl span:nth-child(2){color:var(--ter)}
+</style>
+<p class="by"><a href="https://yesicamontes.com/" style="color:inherit;text-decoration:none"><b>Yesica Marisol Montes</b></a> · Creadora del Método EJE Neuroregulación™ · Escritora</p>
+
+<section id="intro">
+<style>
+#intro h1{font-size:clamp(34px,7vw,50px)}
+#intro h1 em{font-style:italic;color:var(--ter);font-weight:500}
+.lead{font-size:17px;color:var(--mut);max-width:34em;margin:18px 0 0}
+.go{margin-top:28px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ter);color:#2a1219;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.go:focus-visible,.opt:focus-visible,.back:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.small{font-size:13px;color:var(--mut);margin-top:14px}
+</style>
+<h1>¿En qué modo está tu <em>sistema nervioso?</em></h1>
+<p class="lead">Diez preguntas, dos minutos. No hay respuestas buenas ni malas: respondé pensando en cómo te sentiste en las últimas semanas, no en cómo te gustaría estar.</p>
+<div class="eje" aria-hidden="true"><svg id="ejeIntro"></svg></div>
+<div class="zl" aria-hidden="true"><span>Alerta</span><span>Regulación</span><span>Agotamiento</span></div>
+<button class="go" id="start">Empezar el test →</button>
+<p class="small">Es orientativo y no reemplaza una consulta profesional.</p>
+</section>
+
+<section id="quiz" hidden>
+<style>
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ter);transition:width .35s ease}
+.count{font-size:13px;color:var(--mut);margin:12px 0 26px}
+#q{font-size:clamp(26px,5.4vw,36px);min-height:3.3em}
+.opts{display:grid;gap:12px;margin-top:26px}
+.opt{min-height:56px;text-align:left;padding:14px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(242,236,228,.05);color:var(--ink);font-size:16px;cursor:pointer;transition:background .2s,border-color .2s}
+.opt:hover{border-color:var(--ter);background:rgba(232,176,138,.12)}
+.opt.on{border-color:var(--ter);background:rgba(232,176,138,.22)}
+.back{margin-top:22px;background:none;border:0;color:var(--mut);font-size:14px;cursor:pointer;min-height:44px;padding:0}
+</style>
+<div class="bar"><i id="prog"></i></div>
+<p class="count" id="count"></p>
+<h2 id="q" aria-live="polite"></h2>
+<div class="opts" id="opts"></div>
+<button class="back" id="back">← Volver a la anterior</button>
+</section>
+
+<section id="res" hidden>
+<style>
+.tag{display:inline-block;font-size:13px;letter-spacing:.02em;color:var(--ter);border:1px solid var(--ter);border-radius:999px;padding:4px 12px;margin-bottom:16px}
+#rt{font-size:clamp(32px,6.5vw,46px)}
+#rt em{font-style:italic;color:var(--ter);font-weight:500}
+.card{margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,30px)}
+.card p{margin:0 0 14px}.card p:last-child{margin:0}
+.card h3{font-family:Lora,Georgia,serif;font-size:21px;margin:0 0 10px;font-weight:600;color:var(--ter)}
+.cta{margin-top:26px;text-align:center}
+.cta p{color:var(--mut);font-size:15px;margin:0 0 4px}
+.again{display:block;margin:18px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+<span class="tag">Tu resultado</span>
+<h1 id="rt"></h1>
+<div class="eje" aria-hidden="true"><svg id="ejeRes"></svg></div>
+<div class="zl" aria-hidden="true"><span>Alerta</span><span>Regulación</span><span>Agotamiento</span></div>
+<div class="card" id="rb"></div>
+<div class="card"><h3>Una práctica para hoy</h3><div id="rp"></div></div>
+<div class="cta">
+<p>Tengo una lectura más completa de tu resultado para enviarte.</p>
+<a class="go" id="wa" target="_blank" rel="noopener">Recibila por WhatsApp →</a>
+<p style="margin-top:22px"><a href="https://yesicamontes.com/#programa" style="color:var(--ter)">Conocé el Programa EJE</a> · <a href="https://yesicamontes.com/#individual" style="color:var(--ter)">Sesiones individuales</a></p>
+</div>
+<button class="again" id="again">Hacer el test de nuevo</button>
+<p class="note">Este test es orientativo y no es un diagnóstico. Si el malestar es intenso o se sostiene en el tiempo, consultá también con un profesional de la salud. Si sentís que no podés más o tenés pensamientos de hacerte daño, buscá atención de salud mental inmediata en tu país.<br>Instagram: @yesicamontesconscienciaplena · <a href="https://yesicamontes.com/" style="color:inherit">yesicamontes.com</a></p>
+</section>
+
+</main>
+<script>
+{
+const WA='5492954591633';
+const Q=[
+['Me cuesta frenar la cabeza, incluso cuando estoy descansando.','a'],
+['Me levanto con cansancio, aunque haya dormido.','g'],
+['Me irrito con ruidos, pedidos o interrupciones chiquitas.','a'],
+['Cosas que antes disfrutaba ahora me dan lo mismo.','g'],
+['Siento el cuerpo tenso: mandíbula, cuello, hombros o estómago.','a'],
+['Postergo cosas simples porque no me da la energía.','g'],
+['Me despierto de madrugada con la mente encendida.','a'],
+['Siento que funciono en piloto automático, lejos de mí.','g'],
+['Siento que si no controlo todo, algo va a salir mal.','a'],
+['El cuerpo me duele o me enfermo seguido, sin una causa clara.','g']
+];
+const O=['Casi nunca','A veces','Seguido','Casi siempre'];
+const R={
+alerta:{pos:.17,label:'Alerta',t:'Tu sistema nervioso está en <em>modo alerta</em>',
+b:`<p>Tu cuerpo está funcionando como si hubiera un peligro cerca, aunque no lo haya. Por eso la cabeza no frena, la paciencia se acorta y el descanso no llega a ser descanso.</p><p>No es tu carácter ni falta de voluntad. Es un sistema nervioso que aprendió que estar en guardia era la forma de estar a salvo, y que todavía no recibió la señal de que ya puede bajar la guardia.</p><p>La buena noticia: el cuerpo que aprendió a ponerse en alerta también puede aprender a volver.</p>`,
+p:`<p><b>Exhalación larga.</b> Inhalá por la nariz contando 4 y soltá el aire por la boca contando 6 u 8, como si apagaras una vela despacio. Repetí durante 2 minutos.</p><p>La exhalación larga es una de las señales más directas que le podés dar a tu cuerpo de que no hay peligro.</p>`},
+agotamiento:{pos:.83,label:'Agotamiento',t:'Tu sistema nervioso está en <em>modo agotamiento</em>',
+b:`<p>Después de mucho tiempo sosteniendo, tu cuerpo empezó a ahorrar energía para protegerse. Por eso el cansancio no se va con dormir, las ganas se apagan y todo cuesta el doble.</p><p>No es pereza ni desinterés. Es un sistema nervioso que estuvo demasiado tiempo en alerta y ahora baja la persiana para cuidarse.</p><p>Este modo no se resuelve exigiéndote más. Se resuelve devolviéndole al cuerpo, de a poco, la sensación de seguridad.</p>`,
+p:`<p><b>Volver al lugar.</b> Mirá a tu alrededor despacio y nombrá en voz baja cinco cosas que ves. Después apoyá los pies en el piso y sentí el peso de tu cuerpo durante un minuto.</p><p>Orientarte en el espacio le recuerda a tu sistema nervioso que estás acá, ahora, y que es seguro volver a encenderse de a poco.</p>`},
+regulacion:{pos:.5,label:'Regulación',t:'Tu sistema nervioso tiene <em>eje</em>',
+b:`<p>Hoy tu cuerpo puede activarse cuando hace falta y volver a la calma después. Eso es regulación: no es no estresarse nunca, es poder regresar.</p><p>Que estés en este lugar no es casualidad. Es algo que vale la pena cuidar, sobre todo en las épocas de más demanda, cuando es fácil perder el eje sin darte cuenta.</p>`,
+p:`<p><b>Pausa de registro.</b> Tres veces por día, frená 30 segundos y preguntate: ¿cómo está mi respiración?, ¿dónde siento tensión?</p><p>Registrar a tiempo es lo que te permite volver antes de que el cuerpo tenga que gritar.</p>`}
+};
+const $=id=>document.getElementById(id);
+let i=0,ans=[];
+function eje(svg,pos){
+const W=svg.clientWidth||600,H=svg.clientHeight||120,y=H/2,x0=14,x1=W-14,px=x0+(x1-x0)*pos;
+const tk=[.17,.5,.83].map(p=>`<line x1="${x0+(x1-x0)*p}" x2="${x0+(x1-x0)*p}" y1="${y-10}" y2="${y+10}" stroke="rgba(242,236,228,.35)" stroke-width="1.5"/>`).join('');
+svg.innerHTML=`<defs><linearGradient id="g${svg.id}" x1="0" x2="1"><stop offset="0" stop-color="#c46a4a"/><stop offset=".5" stop-color="#e8b08a"/><stop offset="1" stop-color="#7a4a5a"/></linearGradient><radialGradient id="h${svg.id}"><stop offset="0" stop-color="#e8b08a" stop-opacity=".55"/><stop offset="1" stop-color="#e8b08a" stop-opacity="0"/></radialGradient></defs>
+<rect x="${x0}" y="${y-4}" width="${x1-x0}" height="8" rx="4" fill="url(#g${svg.id})" opacity=".9"/>${tk}
+${pos==null?'':`<circle cx="${px}" cy="${y}" r="44" fill="url(#h${svg.id})"/><circle cx="${px}" cy="${y}" r="15" fill="#f2ece4"/><circle cx="${px}" cy="${y}" r="7" fill="#2a1219"/>`}`;
+}
+const si=$('ejeIntro'),sr=$('ejeRes');let rpos=null;
+const ro=new ResizeObserver(()=>{eje(si,.5);if(rpos!=null)eje(sr,rpos)});ro.observe(si);ro.observe(sr);
+function show(){
+const [txt]=Q[i];
+$('prog').style.width=(i/Q.length*100)+'%';
+$('count').textContent=`Pregunta ${i+1} de ${Q.length}`;
+$('q').textContent=txt;
+$('opts').innerHTML=O.map((o,k)=>`<button class="opt${ans[i]===k?' on':''}" data-k="${k}">${o}</button>`).join('');
+$('back').style.visibility=i?'visible':'hidden';
+}
+function result(){
+let a=0,g=0;Q.forEach(([,t],k)=>{t==='a'?a+=ans[k]:g+=ans[k]});
+const key=(a<=5&&g<=5)?'regulacion':(g>=a?'agotamiento':'alerta');const r=R[key];
+$('quiz').hidden=true;$('res').hidden=false;
+$('rt').innerHTML=r.t;$('rb').innerHTML=r.b;$('rp').innerHTML=r.p;
+$('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Yesica, hice el Test del modo estrés y mi resultado fue: ${r.label} (alerta ${a}/15 · agotamiento ${g}/15). Me gustaría recibir la lectura completa.`)}`;
+rpos=r.pos;eje(sr,rpos);window.scrollTo({top:0,behavior:'smooth'});
+}
+$('start').onclick=()=>{$('intro').hidden=true;$('quiz').hidden=false;i=0;ans=[];show()};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=+b.dataset.k;b.classList.add('on');
+setTimeout(()=>{i++;i<Q.length?show():result()},220)};
+$('back').onclick=()=>{if(i>0){i--;show()}};
+$('again').onclick=()=>{$('res').hidden=true;$('intro').hidden=false;rpos=null;window.scrollTo({top:0})};
+}
+</script>
+</body>
+</html>
