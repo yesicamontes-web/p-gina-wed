@@ -64,6 +64,9 @@ audio{width:100%;margin-top:12px}
 .cta{text-align:center;border-top:1px solid var(--line);padding-top:44px}
 .cta p{color:var(--mut);max-width:32em;margin:12px auto 0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.share{background:var(--bg2);border:1px solid var(--ter);border-radius:18px;padding:clamp(20px,4vw,34px)}
+.share p{color:var(--mut);margin:8px 0 0}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--ter);text-decoration:underline;cursor:pointer}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;font-size:13px;color:var(--mut)}
 footer p{margin:6px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -80,6 +83,7 @@ footer p{margin:6px 0}
 <ul class="meta">
 <li>1 hora · 4 partes</li><li>Cuaderno de trabajo PDF</li><li>Audio de regulación guiado</li>
 </ul>
+<p class="small" style="margin-top:16px">¿Conocés a alguien que lo necesita? <button class="share-btn linkish" type="button">Pasale el taller</button></p>
 <div class="hero-img"><img src="taller-poster-1.jpg" alt="Portada del taller «Salir del modo supervivencia»" width="1280" height="720"></div>
 
 <section>
@@ -143,6 +147,12 @@ footer p{margin:6px 0}
 </div>
 </section>
 
+<section class="share" id="compartir">
+<h2>¿Quién de tu vida necesita esto?</h2>
+<p>Tu amiga que no para nunca. Tu hermana que no duerme. Esa compañera que siempre está para todos. Pasale el taller: es gratis y puede llegarle justo cuando lo necesita.</p>
+<div class="btns" style="justify-content:flex-start"><button class="go share-btn" type="button">Pasáselo por WhatsApp</button></div>
+</section>
+
 <section>
 <h2>Para seguir practicando</h2>
 <div class="res">
@@ -198,6 +208,10 @@ $('f').addEventListener('submit',e=>{
   unlock(nombre,true);
 });
 
+const SHARE_TXT='Te paso este taller gratuito de Yesica Montes: «Salir del modo supervivencia». Es una hora, grabado, para entender por qué el cuerpo sigue en alerta aunque ya no haya peligro y empezar a regularlo. Trae cuaderno y audio guiado. Me acordé de vos 💛\n\nhttps://yesicamontes.com/taller';
+document.querySelectorAll('.share-btn').forEach(b=>b.addEventListener('click',()=>{
+  window.open('https://wa.me/?text='+encodeURIComponent(SHARE_TXT),'_blank','noopener');
+}));
 const saved=store.get('taller_nombre');
 const q=new URLSearchParams(location.search);
 if(saved){unlock(saved,false);}
