@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://yesicamontes.com/taller">
 <meta property="og:title" content="Salir del modo supervivencia · Taller gratuito de 1 hora">
 <meta property="og:description" content="Por qué tu cuerpo sigue en alerta aunque ya no haya peligro, y cómo empezar a regularlo. Con cuaderno de trabajo y audio guiado. Por Yesica Montes, creadora del Método EJE Neuroregulación™.">
-<meta property="og:image" content="https://yesicamontes.com/taller-og.jpg">
+<meta property="og:image" content="https://yesicamontes.com/taller-poster-1.jpg">
 <meta name="theme-color" content="#2a1219">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -103,7 +103,8 @@ footer p{margin:6px 0}
 <div class="err" id="err" role="alert"></div>
 <button class="go" type="submit">Ver el taller →</button>
 </form>
-<p class="small" style="margin-top:14px">Tus datos solo llegan a mi WhatsApp si enviás el mensaje. No los comparto con nadie.</p>
+<p class="small" style="margin-top:14px"><b style="color:var(--ink);font-weight:500">Importante:</b> después de enviar el mensaje, volvé a esta página. Si te perdés, tocá el link que queda en el mensaje y entrás directo al taller.</p>
+<p class="small" style="margin-top:6px">Tus datos solo llegan a mi WhatsApp si enviás el mensaje. No los comparto con nadie.</p>
 </div>
 
 <div id="contenido" hidden>
@@ -179,8 +180,8 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 function unlock(nombre,scroll){
   $('gate').hidden=true;
   $('contenido').hidden=false;
-  if(nombre){$('hola').textContent=nombre+', antes de empezar';}
-  const t=encodeURIComponent(`Hola Yesica, soy ${nombre||''}. Terminé el taller «Salir del modo supervivencia» y me llevo esto: `);
+  $('hola').textContent=nombre?nombre+', antes de empezar':'Antes de empezar';
+  const t=encodeURIComponent(`Hola Yesica${nombre?`, soy ${nombre}`:''}. Terminé el taller «Salir del modo supervivencia» y me llevo esto: `);
   $('waCta').href=`https://wa.me/${WA}?text=${t}`;
   if(scroll){$('contenido').scrollIntoView({behavior:'smooth',block:'start'});}
 }
@@ -192,13 +193,15 @@ $('f').addEventListener('submit',e=>{
   if(nombre.length<2){$('err').textContent='Escribí tu nombre para continuar.';$('nombre').focus();return;}
   $('err').textContent='';
   store.set('taller_nombre',nombre);
-  const msg=`Hola Yesica, soy ${nombre}${lugar?` (desde ${lugar})`:''}. Me anoté al taller gratuito «Salir del modo supervivencia».`;
+  const msg=`Hola Yesica, soy ${nombre}${lugar?` (desde ${lugar})`:''}. Me anoté al taller gratuito «Salir del modo supervivencia».\n\nMi acceso al taller: https://yesicamontes.com/taller?acceso=1`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   unlock(nombre,true);
 });
 
 const saved=store.get('taller_nombre');
+const q=new URLSearchParams(location.search);
 if(saved){unlock(saved,false);}
+else if(q.has('acceso')){store.set('taller_nombre','');unlock('',false);}
 
 /* progreso: marca la parte como vista al llegar al 90 % */
 document.querySelectorAll('.part').forEach(p=>{
